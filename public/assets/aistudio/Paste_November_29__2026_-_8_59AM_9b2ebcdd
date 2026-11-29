@@ -1,0 +1,623 @@
+Skip to main content
+PACEUP
+Gemini
+PRODUCT REQUIREMENTS DOCUMENT (PRD)
+PACEUP — FITNESS & ACTIVITY TRACKER
+Versi: 1.0
+Platform: Progressive Web App (PWA)
+Development Tool: Google AI Studio — Build Mode
+Target: Mobile dan Desktop
+Bahasa aplikasi: Bahasa Indonesia
+Nama produk: PACEUP
+Tagline: Move More. Track Better. Grow Together.
+1. PROJECT OVERVIEW
+PACEUP adalah aplikasi fitness tracker berbasis web yang terinspirasi dari pengalaman penggunaan Strava.
+Aplikasi ini dirancang untuk membantu pengguna merekam aktivitas olahraga, melacak lokasi menggunakan GPS, melihat statistik perkembangan, menyimpan riwayat latihan, serta berinteraksi dengan komunitas olahraga.
+PACEUP harus memiliki pengalaman penggunaan seperti aplikasi mobile modern, tetapi tetap bisa dibuka melalui browser desktop.
+Aplikasi harus dapat diinstal pada layar utama HP melalui teknologi Progressive Web App (PWA).
+PACEUP memiliki identitas desain sendiri dan tidak boleh menyalin logo, aset, atau tampilan Strava secara persis.
+2. PRODUCT GOALS
+Tujuan utama:
+Membantu pengguna merekam aktivitas olahraga secara praktis.
+Mengukur jarak, durasi, kecepatan, dan pace.
+Menampilkan rute aktivitas melalui GPS dan peta.
+Menyimpan riwayat aktivitas secara aman.
+Menampilkan statistik perkembangan olahraga.
+Menyediakan fitur sosial dan komunitas olahraga.
+Menghadirkan aplikasi yang nyaman digunakan di HP.
+3. TARGET USERS
+Pelajar dan mahasiswa.
+Pelari pemula maupun berpengalaman.
+Pengguna yang suka berjalan kaki.
+Pengguna sepeda.
+Komunitas olahraga.
+Masyarakat yang ingin membangun kebiasaan aktif.
+4. PLATFORM DAN TEKNOLOGI
+Gunakan teknologi berikut:
+Frontend:
+React.js
+TypeScript
+Tailwind CSS
+Lucide Icons
+PWA:
+Web App Manifest
+Service Worker
+Installable Application
+Responsive Design
+Offline App Shell
+Backend dan Database:
+Firebase Authentication
+Cloud Firestore
+Firebase Storage jika diperlukan
+GPS dan Maps:
+Browser Geolocation API
+Leaflet.js
+OpenStreetMap
+Grafik:
+Recharts
+Jika terdapat keterbatasan integrasi, gunakan alternatif yang sesuai tanpa menghilangkan kebutuhan utama aplikasi.
+Jangan membuat API key palsu. Gunakan environment variables untuk konfigurasi rahasia.
+5. BRAND IDENTITY DAN DESIGN SYSTEM
+Nama aplikasi: PACEUP.
+Tagline: Move More. Track Better. Grow Together.
+Konsep desain:
+Modern.
+Sporty.
+Minimalis.
+Premium.
+Mudah digunakan.
+Mobile first.
+Warna:
+Background utama: #0B1220
+Background card: #141F30
+Secondary background: #1B293D
+Primary accent: #FF7139
+Text utama: #F5F7FB
+Text sekunder: #93A2B7
+Success: #52D6A1
+Danger: #FF5D68
+Gunakan font Inter.
+Komponen desain:
+Rounded card.
+Tombol dengan ukuran nyaman untuk disentuh.
+Ikon konsisten.
+Navigasi bawah untuk perangkat mobile.
+Sidebar atau navigasi responsif untuk desktop.
+Animasi transisi ringan.
+Loading skeleton.
+Empty state.
+Error state.
+Toast notification.
+Jangan membuat desain terlalu ramai.
+6. STRUKTUR NAVIGASI
+Buat menu utama:
+Home
+Track
+Aktivitas
+Komunitas
+Profil
+Untuk mobile gunakan bottom navigation.
+Untuk desktop gunakan sidebar atau navigasi horizontal yang sesuai.
+7. FITUR UTAMA
+A. Authentication
+Buat:
+Registrasi akun.
+Login.
+Logout.
+Lupa password.
+Profil pengguna.
+Pengelolaan sesi autentikasi.
+Data pengguna:
+UID.
+Nama.
+Username.
+Email.
+Foto profil.
+Tanggal bergabung.
+Gunakan Firebase Authentication.
+B. Dashboard / Home
+Dashboard menampilkan:
+Sapaan pengguna.
+Total jarak minggu ini.
+Total aktivitas.
+Total durasi olahraga.
+Grafik aktivitas mingguan.
+Aktivitas terakhir.
+Target aktivitas mingguan.
+Tombol Start Activity.
+Dashboard harus memiliki tampilan modern dan informatif.
+C. Activity Tracking
+Sediakan tiga jenis aktivitas:
+Running.
+Walking.
+Cycling.
+Alur tracking:
+Pengguna memilih jenis olahraga.
+Pengguna membuka halaman tracking.
+Sistem meminta izin GPS.
+Sistem membaca koordinat lokasi.
+Pengguna menekan tombol Start.
+Sistem merekam koordinat secara berkala.
+Sistem menghitung jarak berdasarkan koordinat.
+Sistem menghitung durasi.
+Sistem menampilkan pace atau kecepatan.
+Pengguna dapat Pause dan Resume.
+Pengguna dapat mengakhiri aktivitas.
+Sistem menampilkan ringkasan.
+Pengguna dapat menyimpan aktivitas.
+Tampilkan:
+Peta lokasi.
+Garis rute perjalanan.
+Jarak dalam kilometer.
+Durasi.
+Pace untuk running dan walking.
+Kecepatan untuk cycling.
+Status GPS.
+Tombol Start, Pause, Resume, dan Finish.
+Gunakan Geolocation API dengan enableHighAccuracy.
+Perhatikan akurasi GPS:
+Abaikan koordinat dengan akurasi terlalu buruk.
+Filter lonjakan lokasi yang tidak masuk akal.
+Jangan menghitung jarak dari koordinat yang tidak valid.
+Pastikan durasi berhenti ketika aktivitas dijeda.
+Pastikan tracking berhenti setelah aktivitas selesai.
+Tangani kehilangan sinyal GPS.
+Jangan membuat tracking palsu menggunakan koordinat statis. Data tracking harus berasal dari GPS perangkat ketika izin diberikan.
+D. Activity Summary
+Setelah pengguna menyelesaikan aktivitas, tampilkan halaman ringkasan berisi:
+Jenis olahraga.
+Jarak.
+Durasi.
+Pace rata-rata atau kecepatan rata-rata.
+Peta rute.
+Tanggal dan waktu.
+Tombol Save Activity.
+Tombol kembali ke Dashboard.
+E. Activity History
+Buat halaman riwayat aktivitas.
+Fitur:
+Daftar aktivitas.
+Filter berdasarkan jenis olahraga.
+Filter berdasarkan tanggal.
+Detail aktivitas.
+Peta rute.
+Hapus aktivitas.
+Statistik berdasarkan riwayat.
+Pengguna hanya boleh mengakses aktivitas miliknya sendiri.
+F. Statistics
+Tampilkan:
+Total jarak.
+Total durasi.
+Total sesi.
+Rata-rata jarak.
+Grafik aktivitas mingguan.
+Grafik aktivitas bulanan.
+Gunakan Recharts.
+G. User Profile
+Tampilkan:
+Foto profil.
+Nama pengguna.
+Username.
+Tanggal bergabung.
+Total aktivitas.
+Total jarak.
+Total durasi.
+Pengaturan:
+Edit profil.
+Pengaturan privasi.
+Logout.
+Hapus akun dan data.
+H. Social Community (Versi Berikutnya)
+Buat arsitektur yang siap mendukung:
+Activity Feed.
+Mengikuti pengguna lain.
+Kudos atau apresiasi.
+Komentar.
+Profil publik.
+Pengaturan visibilitas aktivitas.
+Jangan memaksakan seluruh fitur sosial masuk ke MVP. Prioritaskan stabilitas GPS dan penyimpanan aktivitas terlebih dahulu.
+I. Challenge dan Leaderboard (Versi Berikutnya)
+Fitur:
+Tantangan mingguan.
+Target jarak.
+Papan peringkat.
+Pencapaian pengguna.
+Progress challenge.
+Pastikan fitur ini dapat dikembangkan tanpa mengubah seluruh arsitektur aplikasi.
+8. DATABASE DESIGN
+Gunakan Firebase Authentication dan Cloud Firestore.
+Rancangan koleksi:
+users
+uid
+name
+username
+email
+photoURL
+createdAt
+privacySettings
+activities
+activityId
+userId
+sportType
+distanceMeters
+durationSeconds
+averagePace
+averageSpeed
+startedAt
+finishedAt
+createdAt
+visibility
+routePoints
+friendships
+friendshipId
+followerId
+followingId
+createdAt
+kudos
+kudosId
+activityId
+userId
+createdAt
+comments
+commentId
+activityId
+userId
+text
+createdAt
+challenges
+challengeId
+title
+description
+targetDistance
+startDate
+endDate
+createdBy
+challengeMembers
+challengeId
+userId
+progress
+joinedAt
+Rancang struktur yang efisien dan hindari menyimpan data duplikat yang tidak diperlukan.
+Untuk routePoints, gunakan struktur koordinat latitude, longitude, timestamp, dan accuracy.
+9. SECURITY DAN PRIVACY
+Wajib menerapkan:
+Firebase Authentication.
+Firestore Security Rules.
+Validasi data di backend.
+Akses data berdasarkan UID pengguna.
+Pembatasan akses terhadap aktivitas privat.
+Tidak menyimpan password secara manual.
+Tidak menampilkan email pribadi ke pengguna lain.
+Pengguna dapat menghapus aktivitas.
+Pengguna dapat mengatur visibilitas aktivitas.
+Lokasi GPS hanya direkam setelah izin pengguna diberikan.
+Jangan pernah membagikan lokasi real-time pengguna secara otomatis.
+Jangan menampilkan lokasi rumah atau titik awal/akhir aktivitas kepada publik secara default.
+10. PWA REQUIREMENTS
+Aplikasi harus memenuhi kebutuhan PWA:
+Bisa diinstal pada Android.
+Bisa ditambahkan ke Home Screen.
+Memiliki ikon aplikasi.
+Memiliki splash screen yang sesuai.
+Memiliki manifest.json.
+Menggunakan Service Worker.
+Memiliki HTTPS saat deployment.
+Tampilan mobile responsif.
+Menyediakan offline app shell.
+Jika offline:
+Dashboard dasar tetap bisa dibuka.
+Data yang belum tersinkronisasi diberi status yang jelas.
+GPS tracking tidak boleh diklaim berhasil disimpan ke cloud jika jaringan tidak tersedia.
+Sediakan mekanisme penyimpanan lokal sementara dan sinkronisasi yang aman ketika online kembali.
+Catatan: Jangan menjanjikan GPS berjalan terus-menerus di background ketika browser atau aplikasi ditutup. Jelaskan keterbatasan browser mobile kepada pengguna.
+11. UI/UX REQUIREMENTS
+Ukuran desain harus mendukung:
+Smartphone mulai dari lebar 360px.
+Tablet.
+Desktop.
+Prioritas desain adalah smartphone.
+Buat halaman:
+Splash / Welcome.
+Login.
+Register.
+Dashboard.
+Activity Tracking.
+Activity Summary.
+Activity History.
+Activity Detail.
+Statistics.
+Community.
+User Profile.
+Settings.
+Pastikan setiap tombol memiliki fungsi nyata.
+Jangan membuat tombol dekoratif yang tidak bekerja.
+Jangan menggunakan data statistik palsu sebagai data pengguna sungguhan. Jika menggunakan data demo, berikan label DEMO.
+12. MVP DEVELOPMENT PRIORITY
+V1 — CORE FITNESS TRACKER
+Prioritas tertinggi:
+UI responsif.
+Registrasi dan login.
+Dashboard.
+Pilihan olahraga.
+GPS tracking.
+Peta rute.
+Jarak dan durasi.
+Pause dan Resume.
+Activity Summary.
+Penyimpanan aktivitas.
+Riwayat aktivitas.
+Profil pengguna.
+PWA installation.
+V2 — SOCIAL
+Activity Feed.
+Follow dan unfollow.
+Kudos.
+Komentar.
+Profil publik.
+Privasi aktivitas.
+V3 — COMMUNITY
+Challenge.
+Leaderboard.
+Achievement.
+Statistik komunitas.
+13. ACCEPTANCE CRITERIA
+Aplikasi V1 dinyatakan berhasil apabila:
+Aplikasi dapat dibuka di laptop dan HP.
+Tampilan tidak berantakan pada layar 360px.
+Pengguna dapat registrasi dan login.
+Pengguna dapat memilih running, walking, atau cycling.
+Browser meminta izin GPS.
+GPS dapat merekam koordinat perangkat.
+Peta dapat menampilkan rute.
+Jarak dapat dihitung dari koordinat GPS.
+Durasi dapat dihitung dengan benar.
+Pause dan Resume bekerja.
+Aktivitas dapat disimpan.
+Riwayat aktivitas dapat dibuka kembali.
+Dashboard menampilkan statistik sesuai data tersimpan.
+Pengguna tidak dapat melihat data privat milik pengguna lain.
+PWA dapat diinstal melalui browser yang mendukung.
+Tidak ada tombol utama yang tidak berfungsi.
+14. DEVELOPMENT INSTRUCTIONS
+Bangun aplikasi secara bertahap.
+Tahap pertama:
+Buat struktur proyek.
+Buat design system.
+Buat seluruh halaman UI utama.
+Buat navigasi responsif.
+Buat dashboard dengan empty state.
+Buat halaman GPS tracking.
+Buat manifest PWA.
+Buat Service Worker.
+Tahap kedua:
+Integrasikan Firebase.
+Buat Authentication.
+Buat database.
+Simpan dan ambil aktivitas.
+Tahap ketiga:
+Sempurnakan GPS tracking.
+Integrasikan peta.
+Implementasikan perhitungan jarak, pace, dan durasi.
+Uji Start, Pause, Resume, Finish.
+Tahap keempat:
+Statistik.
+Pengujian responsif.
+Pengujian keamanan.
+Deployment.
+Tahap berikutnya:
+Social Community.
+Challenge.
+Leaderboard.
+PENTING:
+Jangan langsung membuat seluruh aplikasi secara terburu-buru.
+Mulailah dengan membuat fondasi proyek dan UI/UX V1 yang berkualitas. Setelah selesai, jelaskan struktur file dan cara menjalankannya.
+Lanjutkan implementasi setiap tahap secara bertahap, pertahankan kode yang sudah berfungsi, jangan menghapus fitur sebelumnya ketika menambahkan fitur baru, dan lakukan testing setiap selesai satu tahap.
+Hasil akhir harus berupa aplikasi PACEUP yang benar-benar berfungsi, bukan sekadar prototype visual.
+Berdasarkan PRD PACEUP yang saya berikan, mulailah mengembangkan aplikasi secara bertahap.
+Untuk tahap pertama, fokus pada:
+Membuat struktur project React dan TypeScript.
+Membuat desain UI/UX PACEUP yang modern.
+Membuat dashboard responsif.
+Membuat navigasi Home, Track, Aktivitas, Komunitas, dan Profil.
+Membuat halaman GPS Tracking.
+Membuat halaman riwayat aktivitas.
+Menyiapkan konfigurasi PWA.
+Prioritaskan tampilan smartphone dengan lebar mulai dari 360px.
+Gunakan warna dark navy dan orange sesuai design system PRD.
+Pastikan semua navigasi dan tombol yang sudah dibuat berfungsi.
+Jangan menggunakan data palsu seolah-olah merupakan data asli.
+Untuk tahap ini, jangan dulu membuat fitur sosial yang kompleks.
+Setelah selesai:
+Jelaskan file yang telah dibuat.
+Jelaskan fitur yang sudah berfungsi.
+Berikan cara menguji aplikasi melalui HP.
+Sebutkan fitur yang belum selesai.
+Jangan menghapus atau merusak kode yang sudah berhasil ketika melanjutkan pengembangan.
+Gemini 4 Hydrogen
+Ran for 4m 26s
+
+Action history
+Here are key actions taken for the app:
+
+Installed 4 packages
+Edited 26 files
+metadata.json
+index.html
+tsconfig.json
+public/icon.svg
+vite.config.ts
+src/index.css
+src/types/activity.ts
+src/utils/geo.ts
+src/utils/format.ts
+src/services/localStore.ts
+src/hooks/usePWAInstall.ts
+src/hooks/useOnlineStatus.ts
+src/hooks/useGpsTracker.ts
+src/components/SportIcon.tsx
+src/components/RouteMap.tsx
+src/components/PWAInstallButton.tsx
+src/components/Toast.tsx
+src/components/WelcomeScreen.tsx
+src/components/AppShell.tsx
+src/pages/DashboardPage.tsx
+src/pages/TrackPage.tsx
+src/pages/ActivitiesPage.tsx
+src/pages/CommunityPage.tsx
+src/pages/ProfilePage.tsx
+src/main.tsx
+src/App.tsx
+Built
+Tahap pertama aplikasi PACEUP (Move More. Track Better. Grow Together.) telah selesai dibangun dan terverifikasi (vite build dan tsc --noEmit berhasil tanpa error).
+1. File yang Telah Dibuat & Diperbarui
+Konfigurasi & PWA
+/metadata.json — identitas aplikasi PACEUP beserta izin geolocation.
+/index.html — metadata PWA, tag iOS Safari (apple-mobile-web-app-*), font Inter & JetBrains Mono, dan tema dark navy #0B1220.
+/vite.config.ts & /tsconfig.json — konfigurasi vite-plugin-pwa (Web App Manifest, Service Worker Workbox untuk offline app shell, dan devOptions).
+/public/icon.svg, /public/pwa-192x192.png, /public/pwa-512x512.png, /public/pwa-maskable-512x512.png, /public/apple-touch-icon.png — aset ikon PWA standar & maskable.
+/src/index.css & /src/main.tsx — design system warna PRD (#0B1220, #141F30, #1B293D, #FF7139, #52D6A1, #FF5D68), styling peta gelap Leaflet, dan registrasi Service Worker.
+Tipe, Utilitas & Penyimpanan Lokal
+/src/types/activity.ts — tipe TypeScript untuk aktivitas, koordinat GPS (RoutePoint), profil pengguna, dan navigasi.
+/src/utils/geo.ts — perhitungan jarak Haversine dan filter validasi koordinat GPS (menyaring akurasi > 45 m, jitter diam, dan lonjakan kecepatan tidak wajar).
+/src/utils/format.ts — pemformatan jarak, durasi, pace, kecepatan, dan tanggal berbahasa Indonesia.
+/src/services/localStore.ts — penyimpanan aktivitas dan profil pengguna secara lokal (localStorage) tanpa data statistik palsu.
+Hooks
+/src/hooks/useGpsTracker.ts — pelacakan GPS nyata melalui navigator.geolocation.watchPosition (enableHighAccuracy: true), kontrol Start / Pause / Resume / Finish, dan deteksi kehilangan sinyal GPS.
+/src/hooks/usePWAInstall.ts & /src/hooks/useOnlineStatus.ts — deteksi instalasi PWA (beforeinstallprompt & panduan iOS) serta pemantauan status online/offline.
+Komponen & Halaman UI
+/src/components/AppShell.tsx — tata letak responsif (bottom navigation 5 menu untuk HP mulai 360px dan sidebar untuk desktop).
+/src/components/RouteMap.tsx — peta interaktif Leaflet.js + OpenStreetMap dengan garis rute #FF7139, tombol pusatkan lokasi, dan fallback saat offline.
+/src/components/WelcomeScreen.tsx, /src/components/PWAInstallButton.tsx, /src/components/SportIcon.tsx, /src/components/Toast.tsx.
+/src/pages/DashboardPage.tsx — sapaan pengguna, pemilih cepat olahraga, metrik mingguan, target mingguan interaktif, grafik mingguan (Recharts), dan kartu aktivitas terakhir dengan empty state.
+/src/pages/TrackPage.tsx — halaman GPS Tracking lengkap dengan kontrol Cek GPS, Start, Pause, Resume, Finish, serta halaman Ringkasan Aktivitas untuk menyimpan latihan.
+/src/pages/ActivitiesPage.tsx — halaman Riwayat Aktivitas (filter olahraga & tanggal, detail aktivitas beserta peta rute dan hapus aktivitas) serta tab Statistik (grafik 7 hari & 4 minggu).
+/src/pages/CommunityPage.tsx — halaman pengantar Komunitas Tahap 1 tanpa feed/data palsu.
+/src/pages/ProfilePage.tsx — tampilan statistik total, edit profil & target mingguan, pengaturan privasi default, status mode lokal, dan reset data lokal.
+/src/App.tsx — orkestrasi state dan navigasi utama.
+2. Fitur yang Sudah Berfungsi
+Navigasi responsif Home, Track, Aktivitas, Komunitas, dan Profil (bottom nav di mobile mulai lebar 360px, sidebar di desktop).
+Dashboard dengan ringkasan minggu ini, target mingguan yang bisa diubah langsung, grafik Recharts mingguan, dan empty state jujur saat belum ada aktivitas.
+GPS Tracking nyata untuk Lari, Jalan Kaki, dan Bersepeda menggunakan GPS perangkat (watchPosition), peta rute langsung (Leaflet + OpenStreetMap), perhitungan jarak/durasi/pace/kecepatan, serta fungsi Pause, Resume, Finish, dan Simpan Aktivitas ke penyimpanan lokal (termasuk status jelas saat offline).
+Riwayat & Detail Aktivitas lengkap dengan filter olahraga, filter rentang waktu (7 hari / 30 hari / semua), detail peta rute, penyamaran titik awal/akhir untuk privasi, grafik statistik, dan hapus aktivitas.
+Profil & Privasi (edit nama, username, target mingguan, visibilitas default, dan reset data lokal).
+Konfigurasi PWA lengkap (Web App Manifest, Service Worker offline app shell, dan tombol Install PWA).
+3. Cara Menguji Aplikasi Melalui HP
+Buka URL aplikasi (atau jalankan melalui HTTPS / preview URL) di browser HP: Chrome (Android) atau Safari (iPhone).
+Saat membuka tab Track, ketuk Cek GPS atau Start, lalu pilih Izinkan / Allow saat browser meminta izin lokasi perangkat (pastikan GPS/Lokasi HP aktif dan coba berjalan di ruang terbuka agar akurasi GPS baik).
+Uji tombol Pause, Resume, dan Finish, lalu simpan aktivitas dan periksa kembali di Home serta Aktivitas.
+Uji instalasi PWA di HP:
+Android (Chrome): ketuk tombol Install di header/profil atau pilih menu Chrome (⋮) → Install app / Add to Home screen.
+iPhone (Safari): ketuk tombol Install iOS di aplikasi untuk melihat panduan, atau ketuk ikon Share → Add to Home Screen.
+Setelah terinstal di layar utama, buka aplikasi dari ikon PACEUP dan coba aktifkan mode pesawat untuk memastikan app shell dan riwayat lokal tetap dapat dibuka saat offline.
+4. Fitur yang Belum Selesai (Tahap Berikutnya)
+Tahap 2 (Autentikasi & Cloud Database): Registrasi, login, logout, lupa password dengan Firebase Authentication, penyimpanan serta sinkronisasi aktivitas ke Cloud Firestore, dan Firestore Security Rules.
+Tahap Sosial & Komunitas: Activity Feed teman, sistem Follow/Unfollow, Kudos, Komentar, profil publik, serta Tantangan Mingguan dan Papan Peringkat.
+Checkpoint
+Saya ingin melakukan evaluasi dan penyempurnaan PACEUP Tahap 1 sebelum melanjutkan ke Firebase.
+PENTING:
+Jangan membuat ulang aplikasi dari awal. Pertahankan seluruh struktur, desain, dan fitur yang sudah berhasil dibuat.
+Lakukan pemeriksaan dan perbaikan berikut:
+GPS TRACKING
+Pastikan Start, Pause, Resume, dan Finish bekerja dengan benar.
+Pastikan timer berhenti ketika Pause ditekan.
+Pastikan jarak tidak bertambah ketika aktivitas dijeda.
+Pastikan GPS berhenti setelah Finish.
+Perbaiki filter koordinat GPS yang tidak akurat.
+Tangani kondisi GPS kehilangan sinyal.
+Pastikan aktivitas yang sedang berjalan tidak menghasilkan data jarak palsu.
+PENYIMPANAN AKTIVITAS
+Pastikan aktivitas tersimpan dengan benar di localStorage.
+Pastikan data tetap tersedia setelah browser ditutup dan dibuka kembali.
+Tambahkan penanganan jika penyimpanan gagal.
+Jangan menghapus aktivitas pengguna ketika aplikasi diperbarui.
+PRIVASI
+Pastikan koordinat GPS tidak dibagikan secara publik.
+Pastikan penyamaran titik awal dan akhir hanya memengaruhi data yang ditampilkan kepada orang lain.
+Jangan menghilangkan data rute asli milik pengguna.
+PWA
+Periksa manifest dan Service Worker.
+Pastikan ikon PWA tersedia.
+Pastikan aplikasi dapat diinstal pada Android.
+Periksa tampilan aplikasi setelah dibuka dari Home Screen.
+Pastikan offline app shell dapat digunakan.
+Jangan mengklaim GPS tetap berjalan di background setelah browser ditutup.
+RESPONSIVE DESIGN
+Periksa ukuran layar 360px, 390px, 430px, tablet, dan desktop.
+Pastikan tidak ada komponen yang terpotong.
+Pastikan tombol nyaman digunakan melalui layar sentuh.
+Pertahankan desain dark navy dan orange.
+TESTING
+Jalankan pemeriksaan TypeScript.
+Jalankan Vite build.
+Periksa seluruh navigasi.
+Periksa seluruh tombol utama.
+Perbaiki error yang ditemukan.
+LAPORAN
+Setelah selesai, jelaskan:
+File yang diperbaiki.
+Bug yang ditemukan.
+Bug yang berhasil diperbaiki.
+Fitur yang sudah diuji.
+Fitur yang masih memerlukan pengujian perangkat HP.
+Jangan menambahkan fitur Firebase atau fitur sosial dahulu. Fokus pada kestabilan PACEUP Tahap 1.
+Pertahankan seluruh kode yang sudah berfungsi.
+Gemini 4 Hydrogen
+Ran for 2m 53s
+
+Action history
+Here are key actions taken for the app:
+
+Edited 11 files
+src/utils/geo.ts
+src/services/localStore.ts
+src/hooks/useGpsTracker.ts
+vite.config.ts
+src/components/RouteMap.tsx
+src/pages/DashboardPage.tsx
+src/pages/ActivitiesPage.tsx
+src/pages/ProfilePage.tsx
+src/pages/TrackPage.tsx
+src/components/AppShell.tsx
+src/App.tsx
+Built
+Evaluasi dan penyempurnaan PACEUP Tahap 1 telah selesai dilakukan tanpa menambahkan Firebase/fitur sosial dan tanpa mengubah struktur utama yang sudah berjalan.
+1. File yang Diperbaiki
+/src/utils/geo.ts — penyempurnaan filter akurasi & drift stasioner GPS serta penambahan getPublicSafeRoutePoints.
+/src/hooks/useGpsTracker.ts — perbaikan siklus Start / Pause / Resume / Finish, sinkronisasi timer visibilitychange, dan validasi posisi awal.
+/src/services/localStore.ts — penambahan penanganan error localStorage (StorageWriteResult) dan normalisasi skema data saat pembaruan aplikasi.
+/src/App.tsx — lifting state useGpsTracker & summaryDraft agar sesi GPS tidak hilang saat berpindah tab, serta penanganan gagal simpan ke UI toast.
+/src/components/AppShell.tsx — penambahan bar penunjuk sesi aktif saat pengguna berada di tab selain Track.
+/src/components/RouteMap.tsx — penerapan getPublicSafeRoutePoints hanya ketika hideEndpoints diaktifkan untuk tampilan publik/orang lain.
+/src/pages/TrackPage.tsx — integrasi state tracker dari App.tsx, penanganan error penyimpanan, dan penyesuaian lebar tombol olahraga untuk layar 360px.
+/src/pages/ActivitiesPage.tsx — memastikan pemilik selalu melihat rute asli lengkap (hideEndpoints={false}), perbaikan wrapping filter, dan tata letak metrik di layar 360px.
+/src/pages/DashboardPage.tsx — penyesuaian tombol olahraga di layar 360px dan penguncian penggantian olahraga saat sesi tracking aktif.
+/src/pages/ProfilePage.tsx — klarifikasi pengaturan privasi rute dan petunjuk instalasi PWA manual di Chrome Android.
+/vite.config.ts — konfigurasi Workbox (cleanupOutdatedCaches, clientsClaim, skipWaiting, navigateFallback: 'index.html').
+2. Bug yang Ditemukan
+Kehilangan sesi GPS saat pindah tab: useGpsTracker sebelumnya berada di dalam TrackPage, sehingga berpindah dari tab Track ke tab lain menghentikan watchPosition dan menghapus sesi berjalan.
+False-positive GPS hilang setelah Resume & posisi awal basi: lastFixTimeRef tidak direset saat Resume sehingga langsung memicu status sinyal hilang jika baru kembali dari Pause; serta currentPosition lama (> 10 detik) ikut masuk sebagai titik awal saat Start.
+Drift GPS saat pengguna diam: Koordinat dengan pergerakan sangat kecil (< 4 m atau < 0,35 m/s) dan akurasi > 40 m masih berpotensi menambah jarak semu.
+Penyamaran titik rute ikut menyembunyikan rute milik pengguna sendiri: ActivitiesPage sebelumnya menerapkan hideEndpoints ke pemilik aktivitas, bukan hanya untuk tampilan yang dibagikan kepada orang lain.
+Tidak ada penanganan error localStorage: saveActivities dan saveProfile belum menangkap error seperti QuotaExceededError atau pemblokiran penyimpanan browser.
+Potensi sesak/terpotong pada layar 360px: Tombol "Jalan Kaki" di pemilih olahraga 3 kolom dan baris 3 metrik pada daftar ActivitiesPage terlalu rapat di lebar 360px.
+3. Bug yang Berhasil Diperbaiki
+Stabilitas GPS & Timer: useGpsTracker kini tetap aktif saat berpindah tab (dengan bar akses cepat di AppShell), timer langsung tersinkron saat layar dibuka kembali (visibilitychange), Pause menghentikan timer & penambahan jarak sepenuhnya, Resume membuat jangkar baru tanpa jarak lompatan, dan Finish mematikan watchPosition serta timer.
+Filter GPS Lebih Ketat: Menolak koordinat (0,0), akurasi tidak valid atau > 40 m, jarak jitter berdasarkan akurasi (4–12 m), drift stasioner (< 0,35 m/s), dan lonjakan kecepatan tidak wajar.
+Penyimpanan & Pembaruan Aman: localStore kini mengembalikan status { ok, error } saat localStorage penuh/diblokir dan menormalisasi data lama pada loadActivities sehingga pembaruan aplikasi tidak menghapus riwayat pengguna.
+Privasi Rute Sesuai Kebutuhan: Pemilik selalu melihat rute asli lengkap di Ringkasan & Detail Aktivitas, sementara getPublicSafeRoutePoints hanya memangkas ±150 m awal/akhir pada tampilan publik tanpa mengubah routePoints asli.
+Responsivitas 360px: Penyesuaian padding, ukuran teks, dan grid metrik di DashboardPage, TrackPage, dan ActivitiesPage agar seluruh kontrol pas tanpa terpotong di lebar 360px ke atas dengan target sentuh ≥ 40–54px.
+4. Fitur yang Sudah Diuji
+Pemeriksaan TypeScript (tsc --noEmit): Lolos tanpa error.
+Vite Production Build (vite build): Lolos dan menghasilkan aset PWA lengkap di dist/ (manifest.webmanifest, sw.js, workbox-*.js, icon.svg, pwa-192x192.png, pwa-512x512.png, pwa-maskable-512x512.png, apple-touch-icon.png).
+Uji Logika GPS, Filter & Format (tsx): Terverifikasi perhitungan jarak Haversine, penolakan akurasi > 40 m, penolakan jitter diam, penolakan lonjakan kecepatan, getPublicSafeRoutePoints tanpa memutasi array asli, serta format durasi/jarak/pace.
+5. Fitur yang Masih Memerlukan Pengujian Perangkat HP
+Pelacakan GPS Lapangan Nyata: Pengujian berjalan/berlari/bersepeda di luar ruangan pada Android (Chrome) dan iPhone (Safari) untuk memvalidasi akurasi sinyal perangkat dan perilaku saat layar terkunci.
+Instalasi PWA & Offline Shell di Perangkat Fisik: Memverifikasi dialog Install App pada Chrome Android / Add to Home Screen di iOS Safari, tampilan standalone dari Home Screen, serta pembukaan riwayat lokal saat jaringan dimatikan.
+Visual Check Langsung pada Viewport 360px / 390px / 430px: Pemeriksaan sentuhan fisik dan kerapatan peta Leaflet pada layar ponsel asli.
+Checkpoint
+Make changes, add new features, ask for anything
+
+/
+
+56
+Finished

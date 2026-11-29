@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna PACEUP tanpa PII sensitif seperti email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID pemilik profil.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama tampilan pengguna.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "username": {
+          "type": "string",
+          "description": "Username unik huruf kecil, angka, dan garis bawah.",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL foto profil pengguna.",
+          "maxLength": 500
+        },
+        "weeklyGoalKm": {
+          "type": "number",
+          "description": "Target jarak olahraga mingguan dalam kilometer (1-500)."
+        },
+        "defaultVisibility": {
+          "type": "string",
+          "enum": ["private", "followers", "public"],
+          "description": "Pengaturan privasi default untuk aktivitas baru."
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Tanggal bergabung dalam format ISO-8601.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil pertama kali dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil terakhir diperbarui."
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "username",
+        "photoURL",
+        "weeklyGoalKm",
+        "defaultVisibility",
+        "joinedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Informasi PII pribadi milik pengguna (email), terisolasi khusus pemilik.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID pemilik akun.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Alamat email terverifikasi pemilik akun.",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server pembaruan terakhir."
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "RoutePoint": {
+      "title": "RoutePoint",
+      "description": "Koordinat GPS tervalidasi selama perekaman aktivitas.",
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "description": "Garis lintang (-90 sampai 90)."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Garis bujur (-180 sampai 180)."
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Epoch milliseconds."
+        },
+        "accuracy": {
+          "type": "number",
+          "description": "Akurasi GPS dalam meter."
+        }
+      },
+      "required": ["latitude", "longitude", "timestamp", "accuracy"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Rekaman aktivitas olahraga GPS milik pengguna.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID pemilik aktivitas.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sportType": {
+          "type": "string",
+          "enum": ["running", "walking", "cycling"],
+          "description": "Jenis olahraga."
+        },
+        "title": {
+          "type": "string",
+          "description": "Judul aktivitas latihan.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "distanceMeters": {
+          "type": "number",
+          "description": "Total jarak dalam meter."
+        },
+        "durationSeconds": {
+          "type": "number",
+          "description": "Total durasi aktif dalam detik."
+        },
+        "averagePaceSecondsPerKm": {
+          "type": "number",
+          "description": "Pace rata-rata (detik per km) atau null."
+        },
+        "averageSpeedKmh": {
+          "type": "number",
+          "description": "Kecepatan rata-rata (km/jam) atau null."
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu mulai ISO-8601.",
+          "maxLength": 40
+        },
+        "finishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu selesai ISO-8601.",
+          "maxLength": 40
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["private", "followers", "public"],
+          "description": "Preferensi visibilitas aktivitas."
+        },
+        "routePoints": {
+          "type": "array",
+          "description": "Daftar koordinat GPS rute (maksimal 1500 titik).",
+          "items": {
+            "$ref": "#/entities/RoutePoint"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat aktivitas disimpan."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat aktivitas diperbarui."
+        }
+      },
+      "required": [
+        "userId",
+        "sportType",
+        "title",
+        "distanceMeters",
+        "durationSeconds",
+        "startedAt",
+        "finishedAt",
+        "visibility",
+        "routePoints",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Profil pengguna utama tanpa PII email."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserPrivateInfo"
+      },
+      "description": "Subkoleksi privat untuk menyimpan PII (email) milik pengguna."
+    },
+    "/activities/{activityId}": {
+      "schema": {
+        "$ref": "#/entities/Activity"
+      },
+      "description": "Koleksi aktivitas olahraga GPS milik masing-masing pengguna."
+    }
+  }
+}

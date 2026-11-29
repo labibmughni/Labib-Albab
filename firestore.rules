@@ -1,0 +1,274 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Hardened Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidVisibility(v) {
+      return v is string && v in ['private', 'followers', 'public'];
+    }
+
+    function isValidSport(s) {
+      return s is string && s in ['running', 'walking', 'cycling'];
+    }
+
+    function isValidIsoString(s) {
+      return s is string && s.size() >= 10 && s.size() <= 40;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'name',
+        'username',
+        'photoURL',
+        'weeklyGoalKm',
+        'defaultVisibility',
+        'joinedAt',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'name',
+        'username',
+        'photoURL',
+        'weeklyGoalKm',
+        'defaultVisibility',
+        'joinedAt',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.uid is string
+      && data.uid == userId
+      && data.uid == request.auth.uid
+      && data.name is string
+      && data.name.size() >= 1
+      && data.name.size() <= 60
+      && data.username is string
+      && data.username.size() >= 3
+      && data.username.size() <= 30
+      && data.username.matches('^[a-z0-9_]+$')
+      && data.photoURL is string
+      && data.photoURL.size() <= 500
+      && (data.weeklyGoalKm is int || data.weeklyGoalKm is float)
+      && data.weeklyGoalKm >= 1
+      && data.weeklyGoalKm <= 500
+      && isValidVisibility(data.defaultVisibility)
+      && isValidIsoString(data.joinedAt)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt'])
+      && data.keys().hasOnly(['uid', 'email', 'updatedAt'])
+      && data.uid is string
+      && data.uid == userId
+      && data.uid == request.auth.uid
+      && data.email is string
+      && data.email.size() >= 3
+      && data.email.size() <= 160
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidRoutePointShape(pt) {
+      return pt is map
+      && pt.keys().hasAll(['latitude', 'longitude', 'timestamp', 'accuracy'])
+      && pt.keys().hasOnly(['latitude', 'longitude', 'timestamp', 'accuracy'])
+      && (pt.latitude is int || pt.latitude is float)
+      && pt.latitude >= -90
+      && pt.latitude <= 90
+      && (pt.longitude is int || pt.longitude is float)
+      && pt.longitude >= -180
+      && pt.longitude <= 180
+      && (pt.timestamp is int || pt.timestamp is float)
+      && pt.timestamp > 0
+      && (pt.accuracy is int || pt.accuracy is float)
+      && pt.accuracy > 0;
+    }
+
+    function isValidActivity(data) {
+      return data.keys().hasAll([
+        'userId',
+        'sportType',
+        'title',
+        'distanceMeters',
+        'durationSeconds',
+        'averagePaceSecondsPerKm',
+        'averageSpeedKmh',
+        'startedAt',
+        'finishedAt',
+        'visibility',
+        'routePoints',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'userId',
+        'sportType',
+        'title',
+        'distanceMeters',
+        'durationSeconds',
+        'averagePaceSecondsPerKm',
+        'averageSpeedKmh',
+        'startedAt',
+        'finishedAt',
+        'visibility',
+        'routePoints',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.userId is string
+      && data.userId == request.auth.uid
+      && isValidSport(data.sportType)
+      && data.title is string
+      && data.title.size() >= 1
+      && data.title.size() <= 80
+      && (data.distanceMeters is int || data.distanceMeters is float)
+      && data.distanceMeters >= 0
+      && data.distanceMeters <= 500000
+      && (data.durationSeconds is int || data.durationSeconds is float)
+      && data.durationSeconds >= 0
+      && data.durationSeconds <= 172800
+      && (
+        data.averagePaceSecondsPerKm == null ||
+        ((data.averagePaceSecondsPerKm is int || data.averagePaceSecondsPerKm is float)
+          && data.averagePaceSecondsPerKm >= 0
+          && data.averagePaceSecondsPerKm <= 3600)
+      )
+      && (
+        data.averageSpeedKmh == null ||
+        ((data.averageSpeedKmh is int || data.averageSpeedKmh is float)
+          && data.averageSpeedKmh >= 0
+          && data.averageSpeedKmh <= 150)
+      )
+      && isValidIsoString(data.startedAt)
+      && isValidIsoString(data.finishedAt)
+      && isValidVisibility(data.visibility)
+      && data.routePoints is list
+      && data.routePoints.size() <= 1500
+      && (data.routePoints.size() == 0 || isValidRoutePointShape(data.routePoints[0]))
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // --- /users/{userId} ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().joinedAt == existing().joinedAt
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'username',
+          'photoURL',
+          'weeklyGoalKm',
+          'defaultVisibility',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isVerifiedUser() && isOwner(userId);
+
+      // --- /users/{userId}/private/{docId} (PII Isolation) ---
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'account' && isOwner(userId);
+        allow list: if false;
+
+        allow create: if isValidId(userId)
+          && isValidId(docId)
+          && docId == 'account'
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId)
+          && isValidId(docId)
+          && docId == 'account'
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(docId) && docId == 'account' && isVerifiedUser() && isOwner(userId);
+      }
+    }
+
+    // --- /activities/{activityId} ---
+    match /activities/{activityId} {
+      allow get: if isValidId(activityId)
+        && isSignedIn()
+        && existing().userId == request.auth.uid;
+
+      allow list: if isSignedIn()
+        && existing().userId == request.auth.uid;
+
+      allow create: if isValidId(activityId)
+        && isVerifiedUser()
+        && isValidActivity(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(activityId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid
+        && isValidActivity(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['visibility', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'visibility', 'updatedAt'])
+        );
+
+      allow delete: if isValidId(activityId)
+        && isVerifiedUser()
+        && existing().userId == request.auth.uid;
+    }
+  }
+}
